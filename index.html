@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Level Test · CEFR C1 / C2 英语水平测试</title>
+<style>
+  :root{
+    --bg:#f5f6fb; --surface:#ffffff; --surface-2:#f0f2fa; --text:#1d2136;
+    --muted:#6b7189; --border:#e3e6f0; --primary:#5b5bd6; --primary-d:#4545b8;
+    --shadow:0 10px 34px rgba(40,44,90,.08); --shadow-sm:0 3px 12px rgba(40,44,90,.06);
+    --ok:#1a9c6b; --ok-bg:#e7f7f0; --bad:#d8445b; --bad-bg:#fdecef;
+    --c2:#b8860b; --c1:#3a63d6; --b2:#1a9c6b; --b1:#7a8096;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12141f; --surface:#1b1e2c; --surface-2:#232737; --text:#eef0fa;
+      --muted:#a2a8c0; --border:#31354a; --primary:#8a8aff; --primary-d:#a0a0ff;
+      --shadow:0 10px 34px rgba(0,0,0,.35); --shadow-sm:0 3px 12px rgba(0,0,0,.3);
+      --ok-bg:#153a2c; --bad-bg:#3d1c22; --c2:#e5b53d; --c1:#7d9bff; --b2:#4fd0a0; --b1:#9aa0b8;
+    }
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px; margin:0 auto; padding:0 18px 60px}
+  header{display:flex; align-items:center; gap:10px; padding:22px 0 6px}
+  .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--primary-d));
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;box-shadow:var(--shadow-sm)}
+  .brand{font-weight:700;letter-spacing:.2px}
+  .brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.3px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
+
+  /* intro */
+  .hero{text-align:center;padding:44px 26px 34px;margin-top:14px}
+  .hero h1{font-size:30px;line-height:1.25;margin:6px 0 12px}
+  .hero h1 span{background:linear-gradient(135deg,var(--primary),var(--primary-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:520px;margin:0 auto}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 30px}
+  .fact{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 16px;font-size:13px}
+  .fact b{font-size:17px;display:block;color:var(--primary)}
+  .levels{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
+  .lv{border-radius:20px;padding:5px 13px;font-size:12px;font-weight:600;border:1px solid var(--border)}
+  .lv.c2{color:var(--c2);border-color:var(--c2)} .lv.c1{color:var(--c1);border-color:var(--c1)}
+  .lv.b2{color:var(--b2);border-color:var(--b2)} .lv.b1{color:var(--b1);border-color:var(--b1)}
+  .btn{border:0;cursor:pointer;font:inherit;font-weight:650;border-radius:12px;padding:13px 26px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-d));color:#fff;transition:.18s;box-shadow:var(--shadow-sm)}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .btn.ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+  .btn.sm{padding:9px 16px;font-size:13px}
+  .note{font-size:12px;color:var(--muted);margin-top:18px}
+
+  /* quiz */
+  .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px}
+  .bar-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:8px}
+  .bar-top b{color:var(--text)}
+  .track{height:7px;background:var(--surface-2);border-radius:20px;overflow:hidden;border:1px solid var(--border)}
+  .fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-d));width:0;transition:width .35s ease;border-radius:20px}
+  .part-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--primary);
+    background:var(--surface-2);border:1px solid var(--border);border-radius:20px;padding:4px 12px;margin-bottom:16px}
+  .qcard{padding:26px}
+  .qnum{font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600}
+  .qtext{font-size:18px;font-weight:600;line-height:1.55;margin-bottom:20px}
+  .passage{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:20px;
+    font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75}
+  .passage h4{font-family:inherit;font-size:15px;margin-bottom:10px}
+  .passage p{margin-bottom:12px} .passage p:last-child{margin-bottom:0}
+  details.passage summary{cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:12px;font-weight:700;color:var(--primary);list-style:none;margin:-2px 0 10px;user-select:none}
+  details.passage summary::-webkit-details-marker{display:none}
+  details.passage:not([open]) summary{margin-bottom:0}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:flex-start;gap:12px;border:1.5px solid var(--border);border-radius:12px;
+    padding:13px 15px;cursor:pointer;transition:.15s;background:var(--surface)}
+  .opt:hover{border-color:var(--primary);background:var(--surface-2)}
+  .opt .key{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);
+    display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--muted)}
+  .opt.sel{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,var(--surface))}
+  .opt.sel .key{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px}
+  .nav .hint{font-size:12px;color:var(--muted)}
+
+  /* result */
+  .result{padding:30px 26px;text-align:center}
+  .grade-badge{width:120px;height:120px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;
+    font-size:44px;font-weight:800;color:#fff;box-shadow:var(--shadow)}
+  .grade-badge.C2{background:linear-gradient(135deg,#d9a520,#b8860b)}
+  .grade-badge.C1{background:linear-gradient(135deg,#5b83ff,#3451c9)}
+  .grade-badge.B2{background:linear-gradient(135deg,#2fc08c,#137a56)}
+  .grade-badge.B1{background:linear-gradient(135deg,#9aa0b8,#6b7189)}
+  .result h2{font-size:26px;margin-bottom:4px}
+  .result .score{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .desc{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;text-align:left;margin-bottom:22px}
+  .desc .zh{font-weight:600;margin-bottom:6px}
+  .desc .en{font-size:13px;color:var(--muted)}
+  .breakdown{display:grid;gap:12px;margin-bottom:24px;text-align:left}
+  .brow{display:flex;align-items:center;gap:12px}
+  .brow .lbl{width:74px;font-size:13px;font-weight:600}
+  .brow .mini{flex:1;height:9px;background:var(--surface-2);border-radius:20px;overflow:hidden;border:1px solid var(--border)}
+  .brow .mini i{display:block;height:100%;border-radius:20px;width:0;transition:width .6s ease}
+  .brow .pct{width:44px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+  .review{text-align:left;margin-top:8px}
+  .rev-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:14px 0;border-top:1px solid var(--border);font-weight:600}
+  .rev-head span{font-size:13px;color:var(--muted);font-weight:500}
+  .rev-list{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .rev-list.open{max-height:100000px}
+  .rev-item{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:var(--surface)}
+  .rev-item .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .tag{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
+  .tag.ok{color:var(--ok);background:var(--ok-bg)} .tag.bad{color:var(--bad);background:var(--bad-bg)}
+  .tag.lv{border:1px solid var(--border);color:var(--muted)}
+  .rev-item .qq{font-weight:600;font-size:15px;margin-bottom:8px;line-height:1.5}
+  .ans-row{font-size:13px;margin-bottom:4px}
+  .ans-row .g{color:var(--ok);font-weight:600} .ans-row .r{color:var(--bad);font-weight:600}
+  .explain{font-size:13px;color:var(--muted);background:var(--surface-2);border-radius:9px;padding:9px 12px;margin-top:8px;line-height:1.6}
+  .footer-note{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;line-height:1.7}
+  .hidden{display:none!important}
+  @media(max-width:560px){.hero h1{font-size:24px}.qtext{font-size:16px}.result,.qcard{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">EN</div>
+    <div class="brand">English Level Test<small>CEFR C1 / C2 ASSESSMENT</small></div>
+  </header>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="card hero">
+      <div class="levels">
+        <span class="lv b1">B1</span><span class="lv b2">B2</span>
+        <span class="lv c1">C1 Advanced</span><span class="lv c2">C2 Mastery</span>
+      </div>
+      <h1>测一测你的英语<span>真实水平</span></h1>
+      <p>基于欧洲语言共同参考框架（CEFR）设计的进阶水平测试，通过词汇、语法、阅读理解与语用能力，科学研判你是否达到 C1（高级）或 C2（精通级）。</p>
+      <div class="facts">
+        <div class="fact"><b>24</b>道题目</div>
+        <div class="fact"><b>3</b>个部分</div>
+        <div class="fact"><b>~15</b>分钟</div>
+        <div class="fact"><b>逐题</b>中文解析</div>
+      </div>
+      <button class="btn" id="startBtn">开始测试 →</button>
+      <div class="note">测试为学习性自评工具，结果仅供参考，不等同于官方认证考试成绩。</div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="bar">
+      <div class="bar-top"><span id="partName">Part 1</span><span>第 <b id="qNow">1</b> / 24 题</span></div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <div class="card qcard">
+      <div class="part-tag" id="partTag">PART 1 · VOCABULARY & GRAMMAR</div>
+      <div class="qnum" id="qNum">Question 1</div>
+      <div id="passageBox"></div>
+      <div class="qtext" id="qText"></div>
+      <div class="opts" id="opts"></div>
+      <div class="nav">
+        <button class="btn ghost sm" id="prevBtn">← 上一题</button>
+        <span class="hint">选择答案后自动进入下一题</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="hidden">
+    <div class="card result">
+      <div class="grade-badge" id="gradeBadge">C1</div>
+      <h2 id="gradeTitle">C1 · 高级水平</h2>
+      <div class="score" id="scoreLine">加权得分 0 / 100</div>
+      <div class="desc">
+        <div class="zh" id="descZh"></div>
+        <div class="en" id="descEn"></div>
+      </div>
+      <div class="breakdown">
+        <div class="brow"><span class="lbl">词汇语法</span><div class="mini"><i id="barP1"></i></div><span class="pct" id="pctP1"></span></div>
+        <div class="brow"><span class="lbl">阅读理解</span><div class="mini"><i id="barP2"></i></div><span class="pct" id="pctP2"></span></div>
+        <div class="brow"><span class="lbl">语用运用</span><div class="mini"><i id="barP3"></i></div><span class="pct" id="pctP3"></span></div>
+      </div>
+      <div class="review">
+        <div class="rev-head" id="revHead">📖 查看全部题目与解析 <span id="revCount">展开</span></div>
+        <div class="rev-list" id="revList"></div>
+      </div>
+      <button class="btn ghost" id="againBtn" style="margin-top:22px">重新测试</button>
+      <div class="footer-note">CEFR（欧洲语言共同参考框架）将语言水平分为 A1、A2、B1、B2、C1、C2 六级。<br>C1 为“高级 / 有效运用级”，C2 为“精通级 / 大师级”。</div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ============ 题库 ============
+   level: B2 / C1 / C2 用于判级；part: 1/2/3
+   a: 正确选项索引 (0-based)
+*/
+const PASSAGE = `
+<h4>The Slow Disappearance of Deep Reading</h4>
+<p>For much of the twentieth century, reading a book was understood as a distinctly linear activity: one moved from the first page to the last, following an argument or a narrative as it unfolded. That model is now under pressure. A growing body of evidence suggests that screen-based reading encourages a different cognitive mode — one that is quicker, more intermittent, and more inclined to skim than to savour. Whether this represents a genuine decline in our capacity for sustained thought, or simply an adaptation to new circumstances, remains a matter of lively debate.</p>
+<p>Advocates of the digital turn argue that the very structure of online reading — its hyperlinks, its fragments, its constant invitations to move sideways — trains a valuable flexibility. We learn, on this view, to process information rapidly and to make connections across sources that a single linear text would never have placed side by side. The mind, they suggest, is not being weakened but rewired, becoming better equipped for an age in which information arrives in a relentless stream.</p>
+<p>Sceptics counter that what is lost in this transaction is precisely the capacity for what might be called cognitive patience. Understanding a complex argument, they note, often requires resisting the impulse to jump to the next stimulus. It demands that we hold several ideas in mind simultaneously, tolerate ambiguity, and allow meaning to emerge slowly. These are not merely aesthetic preferences; they are conditions for the kind of sustained reasoning on which democratic deliberation and scientific inquiry both depend.</p>
+<p>Perhaps the most troubling aspect of the debate is that it is difficult to conduct. Measuring "deep reading" is no straightforward matter, and studies in the field have produced results that are as contradictory as they are widely reported. What seems clear is that the question is unlikely to resolve itself. If the capacity for sustained attention is indeed a skill rather than a fixed trait, then its future depends less on technology than on the choices — individual and institutional — that we make about how to cultivate it.</p>`;
+
+const QUESTIONS = [
+  // ---------- PART 1: Vocabulary & Grammar ----------
+  {part:1, level:"C1", q:"___ she been aware of the risks, she would never have signed the contract.",
+   opts:["Had","Were","Should","If"], a:0,
+   ex:"虚拟语气的倒装结构。“Had she been aware”= “If she had been aware”，表示与过去事实相反的假设，省略 if 后将助动词 Had 提前。"},
+  {part:1, level:"C1", q:"Efforts to ___ the spreading wildfire were hampered by strong winds and limited access.",
+   opts:["contain","maintain","obtain","detain"], a:0,
+   ex:"contain 在此意为“控制、遏制（火势、疫情等）”。后文“被强风阻碍”说明是在努力控制火势。maintain 维持；obtain 获得；detain 拘留。"},
+  {part:1, level:"C2", q:"The scientist's findings were initially met with ___, but subsequent studies vindicated her work.",
+   opts:["scepticism","optimism","enthusiasm","indifference"], a:0,
+   ex:"scepticism（怀疑）与后面的 vindicated（证明……正确）形成鲜明对比：起初被怀疑，后来研究证实了其正确性。这是 C2 常见的语义逻辑辨析。"},
+  {part:1, level:"C1", q:"Not only ___ the proposal, but they also offered a detailed alternative.",
+   opts:["did they reject","they rejected","rejected they","they did reject"], a:0,
+   ex:"Not only 置于句首时，所在分句要用部分倒装：助动词 did 提前，实义动词用原形 reject。后半句正常语序。"},
+  {part:1, level:"C1", q:"The new policy aims to ___ the gap between urban and rural educational standards.",
+   opts:["bridge","breach","break","broaden"], a:0,
+   ex:"bridge the gap 是固定搭配，意为“弥合/缩小差距”。breach 违反、突破；broaden 扩大（差距会变大，与 aims 语义不符）。"},
+  {part:1, level:"C1", q:"The committee, ___ members come from diverse backgrounds, reached a unanimous decision.",
+   opts:["whose","which","that","of whom"], a:0,
+   ex:"非限制性定语从句中，表示所属关系“……的成员”用 whose。whose members = the members of the committee。"},
+  {part:1, level:"C2", q:"His argument, though superficially ___, collapsed under close scrutiny.",
+   opts:["plausible","probable","feasible","credible"], a:0,
+   ex:"plausible 指“表面上看似合理（但未必正确）”，与 though superficially 及 collapsed under scrutiny（经不起细究）完美呼应。这是 C2 级近义词精细辨析。"},
+  {part:1, level:"B2", q:"The negotiations ___ when neither side was willing to compromise.",
+   opts:["broke down","broke out","broke up","broke through"], a:0,
+   ex:"break down 指（谈判、关系等）“破裂、失败”。break out（战争/火灾）爆发；break up 解散；break through 突破。"},
+  {part:1, level:"C1", q:"___ from a great height, the buildings appeared to be mere matchboxes.",
+   opts:["Seen","Seeing","To see","Having seen"], a:0,
+   ex:"过去分词 Seen 作状语，与主语 the buildings 构成被动关系（楼被从高处看）。现在分词 Seeing 表主动，逻辑主语不符。"},
+  {part:1, level:"C2", q:"The report's conclusions are ___; the methodology is flawed and the sample size inadequate.",
+   opts:["tenuous","robust","conclusive","definitive"], a:0,
+   ex:"分号后解释“方法论有缺陷、样本不足”，故结论是 tenuous（脆弱的、站不住脚的）。robust 稳健的、conclusive 决定性的、definitive 权威的，语义均相反。"},
+
+  // ---------- PART 2: Reading Comprehension ----------
+  {part:2, level:"C1", q:"What is the passage primarily concerned with?",
+   opts:["The superiority of print books over digital media.",
+         "How digital reading may be changing the way we think.",
+         "The reasons why scientific inquiry has become less rigorous.",
+         "A definitive answer to the reading debate."], a:1,
+   ex:"全文围绕“屏幕阅读是否改变我们的思维方式”展开，并呈现两派观点与不确定性。A 过于绝对，C 只是文中一处细节，D 与文末“question unlikely to resolve itself”矛盾。"},
+  {part:2, level:"C1", q:"According to advocates of the digital turn, online reading:",
+   opts:["weakens the mind's natural abilities.",
+         "encourages rapid processing and cross-source connections.",
+         "is inherently superior to linear reading.",
+         "eliminates the need for sustained attention."], a:1,
+   ex:"第二段明确指出，网络阅读训练一种灵活性：快速处理信息，并在不同来源间建立联系（make connections across sources）。A 是怀疑者的看法，C、D 原文未支持。"},
+  {part:2, level:"C2", q:"The author notes that cognitive patience is a condition for reasoning 'on which democratic deliberation and scientific inquiry both depend.' This suggests the author believes:",
+   opts:["cognitive patience has broader social implications.",
+         "scientists and politicians read less than other groups.",
+         "ambiguity should be eliminated from public debate.",
+         "linear reading is the only path to logical thought."], a:0,
+   ex:"作者把“认知耐心”与民主商议、科学探究相联系，意在说明书籍阅读能力具有超越个人的社会意义。B 曲解原意；C 与 tolerate ambiguity 相悖；D 中 the only path 过于绝对。"},
+  {part:2, level:"C2", q:"In paragraph 3, 'cognitive patience' most nearly means:",
+   opts:["the ability to tolerate slow, ambiguous reasoning.",
+         "a preference for aesthetic experiences.",
+         "the capacity to process information quickly.",
+         "resistance to all forms of technology."], a:0,
+   ex:"根据紧接着的解释——hold several ideas in mind、tolerate ambiguity、allow meaning to emerge slowly——“认知耐心”指能忍受缓慢、含糊的推理过程。故选 A。"},
+  {part:2, level:"C1", q:"What is the author's stance toward the debate described in the passage?",
+   opts:["Strongly supportive of digital reading.",
+         "Firmly opposed to screen-based reading.",
+         "Balanced and uncertain about its outcome.",
+         "Indifferent to the arguments on either side."], a:2,
+   ex:"作者客观呈现双方观点，并称结果“widely contradictory”“unlikely to resolve itself”，表明态度中立且对结果不确定。indifferent（漠不关心）不符合，因为作者明显关注该议题。"},
+  {part:2, level:"C2", q:"In the final paragraph, the author implies that:",
+   opts:["technology has no role in shaping attention.",
+         "human agency matters more than technological determinism.",
+         "institutions should ban digital devices.",
+         "attention is an innate, unchangeable trait."], a:1,
+   ex:"“depends less on technology than on the choices...we make about how to cultivate it”强调人的选择与能动性比技术决定论更重要。A 太绝对（“no role”），C 未提及，D 与“skill rather than a fixed trait”矛盾。"},
+
+  // ---------- PART 3: Use of English ----------
+  {part:3, level:"C1", q:"After years of neglect, the historic district has undergone a remarkable ___.",
+   opts:["revival","revision","reversal","revulsion"], a:0,
+   ex:"revival 意为“复兴、复苏”，与“经历多年被忽视”形成对比。revision 修订；reversal 逆转；revulsion 厌恶。"},
+  {part:3, level:"C2", q:"The new CEO decided to ___ and overhaul the company's outdated practices.",
+   opts:["bite the bullet","break the ice","hit the nail","spill the beans"], a:0,
+   ex:"bite the bullet 意为“咬紧牙关、忍痛去做（困难的事）”，符合“彻底改革过时做法”的语境。break the ice 打破僵局；hit the nail (on the head) 一针见血；spill the beans 说漏嘴。"},
+  {part:3, level:"C2", q:"The evidence presented was largely ___, offering little support for the prosecution's case.",
+   opts:["circumstantial","substantial","conclusive","compelling"], a:0,
+   ex:"circumstantial 指“间接的、旁证的”，所以“几乎无法支持控方案件”。其余三项都表示证据有力，与 offering little support 矛盾。"},
+  {part:3, level:"C1", q:"___ you should need further assistance, please do not hesitate to contact us.",
+   opts:["Should","Would","Could","Might"], a:0,
+   ex:"正式条件句省略 if 的倒装：“Should you need...”= “If you should need...”。这是 C1 需掌握的正式语体结构。"},
+  {part:3, level:"C2", q:"The politician's speech was full of ___ promises that she had no intention of keeping.",
+   opts:["vacuous","vacant","vague","vain"], a:0,
+   ex:"vacuous 意为“空洞的、没有实质内容的”，vacuous promises = 空头承诺，与“无意兑现”呼应。vacant 指位置空着；vague 模糊的；vain 徒劳的/自负的。属 C2 近义词精细辨析。"},
+  {part:3, level:"C1", q:"She ___ her success to hard work and a bit of luck.",
+   opts:["attributes","contributes","distributes","tributes"], a:0,
+   ex:"attribute A to B 意为“把 A 归因于 B”。句意：她把成功归因于努力和一点运气。contribute to 有助于；distribute 分发。"},
+  {part:3, level:"C2", q:"Such ___ the urgency of the situation that immediate action was required.",
+   opts:["was","were","is","are"], a:0,
+   ex:"“Such + be + 主语 + that...”为倒装强调结构。主语 the urgency 是单数，且从句用过去时 required，故用 was。正常语序：The urgency of the situation was such that..."},
+  {part:3, level:"C1", q:"The report was criticised for its lack of ___; key data had been omitted without explanation.",
+   opts:["transparency","translucency","transformation","transmission"], a:0,
+   ex:"transparency 意为“透明度”，与“关键数据被省略且未作说明”对应。translucency 半透明；transformation 转变；transmission 传递。"}
+];
+
+const PART_LABEL = {1:"PART 1 · VOCABULARY & GRAMMAR", 2:"PART 2 · READING COMPREHENSION", 3:"PART 3 · USE OF ENGLISH"};
+const PART_SHORT = {1:"词汇语法", 2:"阅读理解", 3:"语用运用"};
+const GRADE_INFO = {
+  C2:{title:"C2 · 精通级 / Mastery", zh:"能够轻松理解几乎所有读到和听到的内容；能综合不同来源的信息，连贯地重组论证与叙述；表达极为流利、精准，即使处理最复杂的情境也能区分细微的语义差别。", en:"Can understand with ease virtually everything heard or read; can summarise information from different sources and reconstruct arguments coherently; can express oneself spontaneously, very fluently and precisely."},
+  C1:{title:"C1 · 高级 / Advanced", zh:"能理解广泛而有难度、篇幅较长的文本，并识别其隐含意义；能流利自然地表达，几乎无需刻意搜寻词语；能在社交、学术和专业场合灵活有效地运用语言，就复杂主题作出清晰、详尽的论述。", en:"Can understand a wide range of demanding, longer texts and recognise implicit meaning; can express ideas fluently and spontaneously; can use language flexibly for social, academic and professional purposes."},
+  B2:{title:"B2 · 中高级 / Upper-Intermediate", zh:"能理解复杂文本的主旨和较细节的内容；能与母语者较为自如地交流；能就熟悉话题产出清晰、较详尽的表达，并解释观点与立场。距离 C1 的高级运用仍有提升空间。", en:"Can understand the main ideas of complex text; can interact with a degree of fluency and spontaneity; can produce clear, detailed text on familiar subjects."},
+  B1:{title:"B1 · 中级 / Intermediate", zh:"能理解熟悉话题的要点和简单推理；可应对日常交流。测试中较高难度的内容超出了当前水平，建议先夯实 B2 基础，再向 C1 进阶。", en:"Can understand the main points of familiar matters and handle everyday situations; higher-level structures in this test are beyond the current level."}
+};
+
+/* ============ 逻辑 ============ */
+let answers = new Array(QUESTIONS.length).fill(null);
+let cur = 0;
+let locked = false;
+const $ = id => document.getElementById(id);
+
+function show(sec){ ["intro","quiz","result"].forEach(s=>$(s).classList.toggle("hidden", s!==sec)); }
+
+function startTest(){
+  answers = new Array(QUESTIONS.length).fill(null);
+  cur = 0; show("quiz"); render(); window.scrollTo(0,0);
+}
+
+function render(){
+  const q = QUESTIONS[cur];
+  locked = false;
+  $("partTag").textContent = PART_LABEL[q.part];
+  $("partName").textContent = "Part " + q.part;
+  $("qNum").textContent = "Question " + (cur+1);
+  $("qNow").textContent = cur+1;
+  $("fill").style.width = (cur/QUESTIONS.length*100) + "%";
+  $("passageBox").innerHTML = (q.part===2)
+      ? '<details class="passage" open><summary>📖 点击收起 / 展开阅读原文</summary>'+PASSAGE+'</details>' : '';
+  $("qText").textContent = q.q;
+  const opts = $("opts");
+  opts.innerHTML = q.opts.map((o,i)=>
+    `<div class="opt ${answers[cur]===i?'sel':''}" data-i="${i}">
+       <div class="key">${String.fromCharCode(65+i)}</div><div>${o}</div></div>`).join("");
+  opts.querySelectorAll(".opt").forEach(el=>{
+    el.addEventListener("click", ()=>choose(parseInt(el.dataset.i)));
+  });
+  $("prevBtn").style.visibility = cur===0 ? "hidden" : "visible";
+}
+
+function choose(i){
+  if(locked) return;
+  locked = true;
+  answers[cur] = i;
+  $("opts").querySelectorAll(".opt").forEach((el,idx)=>el.classList.toggle("sel", idx===i));
+  $("fill").style.width = ((cur+1)/QUESTIONS.length*100) + "%";
+  setTimeout(()=>{
+    if(cur < QUESTIONS.length-1){ cur++; render(); }
+    else{ finish(); }
+  }, 280);
+}
+
+function evaluate(){
+  let pCorrect={1:0,2:0,3:0}, pTotal={1:0,2:0,3:0};
+  let lvCorrect={B2:0,C1:0,C2:0}, lvTotal={B2:0,C1:0,C2:0};
+  let score=0, max=0;
+  const W={B2:1,C1:2,C2:3};
+  QUESTIONS.forEach((q,i)=>{
+    pTotal[q.part]++; lvTotal[q.level]++; max+=W[q.level];
+    if(answers[i]===q.a){ pCorrect[q.part]++; lvCorrect[q.level]++; score+=W[q.level]; }
+  });
+  const c2R = lvCorrect.C2/lvTotal.C2, c1R = lvCorrect.C1/lvTotal.C1;
+  const overall = score/max;
+  // 逐级判定：先看 C2 是否达标，再看 C1，再看 B2，符合“已掌握低级才能评高级”的递进逻辑
+  let g;
+  if(c2R>=0.7 && c1R>=0.85) g="C2";
+  else if(c1R>=0.7) g="C1";
+  else if(overall>=0.5) g="B2";
+  else g="B1";
+  return {g, score:Math.round(overall*100), pCorrect, pTotal, lvCorrect, lvTotal};
+}
+
+function finish(){
+  const r = evaluate();
+  $("gradeBadge").textContent = r.g;
+  $("gradeBadge").className = "grade-badge "+r.g;
+  $("gradeTitle").textContent = GRADE_INFO[r.g].title;
+  $("scoreLine").textContent = `加权得分 ${r.score} / 100 · 答对 ${QUESTIONS.filter((q,i)=>answers[i]===q.a).length} / ${QUESTIONS.length} 题`;
+  $("descZh").textContent = GRADE_INFO[r.g].zh;
+  $("descEn").textContent = GRADE_INFO[r.g].en;
+  [1,2,3].forEach(p=>{
+    const pct = Math.round(r.pCorrect[p]/r.pTotal[p]*100);
+    $("barP"+p).style.width = pct+"%";
+    $("barP"+p).style.background = "var(--primary)";
+    $("pctP"+p).textContent = r.pCorrect[p]+"/"+r.pTotal[p];
+  });
+  buildReview();
+  $("revList").classList.remove("open");
+  $("revCount").textContent = "展开";
+  show("result"); window.scrollTo(0,0);
+}
+
+function buildReview(){
+  $("revList").innerHTML = QUESTIONS.map((q,i)=>{
+    const ok = answers[i]===q.a;
+    const your = answers[i]===null ? "未作答" : String.fromCharCode(65+answers[i])+". "+q.opts[answers[i]];
+    const right = String.fromCharCode(65+q.a)+". "+q.opts[q.a];
+    return `<div class="rev-item">
+      <div class="top">
+        <span class="tag ${ok?'ok':'bad'}">${ok?'✓ 正确':'✗ 错误'}</span>
+        <span class="tag lv">${q.level} · Part ${q.part}</span>
+        <span style="font-size:12px;color:var(--muted)">Q${i+1}</span>
+      </div>
+      <div class="qq">${q.q}</div>
+      <div class="ans-row">你的答案：<span class="${ok?'g':'r'}">${your}</span></div>
+      ${ok?'':`<div class="ans-row">正确答案：<span class="g">${right}</span></div>`}
+      <div class="explain">${q.ex}</div>
+    </div>`;
+  }).join("");
+}
+
+$("startBtn").addEventListener("click", startTest);
+$("againBtn").addEventListener("click", startTest);
+$("prevBtn").addEventListener("click", ()=>{ if(cur>0){ cur--; render(); } });
+$("revHead").addEventListener("click", ()=>{
+  const l=$("revList"), open=l.classList.toggle("open");
+  $("revCount").textContent = open?"收起":"展开";
+});
+</script>
+</body>
+</html>
