@@ -292,9 +292,9 @@ const PASSAGE = `
 
 /* 听力材料：每段材料对应若干道题（通过 audio 字段关联） */
 const LISTENINGS = {
-  A: {title:"Audio 1 · 一段独白（约 40 秒）", lang:"en-GB", rate:0.92,
+  A: {title:"Audio 1 · 一段独白（约 40 秒）", lang:"en-GB", rate:0.92, mp3:"listen_a.mp3",
       text:"Good morning, and welcome to City Sounds. In today's edition, we look at a scheme that is changing how people get around town. Starting next month, the city council will introduce two thousand public bicycles at fifty locations across the centre. The first half hour of every ride will be free, after which there is a small charge. Users can pick up and return a bike at any of the designated stations using a smartphone app. Organisers say the plan will ease traffic congestion and cut air pollution. But not everyone is convinced. Some residents have complained that the stations take up valuable pavement space, while others worry about the cost to taxpayers."},
-  B: {title:"Audio 2 · 一段对话（约 35 秒）", lang:"en-US", rate:0.92,
+  B: {title:"Audio 2 · 一段对话（约 35 秒）", lang:"en-US", rate:0.92, mp3:"listen_b.mp3",
       text:"Good morning, this is Brightwood Conference Centre. How can I help you? Hello, I'd like to book a room for a seminar next Friday. Certainly. Could I have the date and roughly how many attendees? The twelfth of next month, and about thirty people. Let me check. We have the Oak Room available from nine until one. Would that suit? That sounds ideal. Is there a projector we could use? Yes, there is one built in, and we can provide translation equipment if you need it. Great. Could you email me the details? Of course. I'll send a confirmation this afternoon."}
 };
 
@@ -445,7 +445,7 @@ let locked = false;
 const $ = id => document.getElementById(id);
 
 // 听力状态
-let audioRate = 0.92;
+let audioRate = 1;
 // 口语状态
 let spkIdx = 0;
 let spkResults = [];          // {idx, text, words, seconds, covered, total, grade}
@@ -487,6 +487,7 @@ function render(){
     $("passageBox").innerHTML =
       '<div class="audio-box">'+
         '<div class="ab-top"><span class="ab-title">🎧 '+L.title+'</span></div>'+
+        '<audio id="audioPlayer" preload="auto" src="'+L.mp3+'"></audio>'+
         '<div class="ab-ctrl">'+
           '<button class="play-btn" id="playBtn">▶ 播放</button>'+
           '<button class="rate-btn" data-rate="0.8">0.8×</button>'+
@@ -497,11 +498,16 @@ function render(){
         '<button class="script-toggle" id="scriptToggle">显示文字稿</button>'+
         '<div class="script-box" id="scriptBox" hidden>'+L.text+'</div>'+
       '</div>';
+    const player = $("audioPlayer");
+    player.playbackRate = audioRate;
+    player.addEventListener("ended", ()=>{ const eq=$("eq"); if(eq) eq.style.display="none"; setAudioMsg("播放结束，可点击重播"); $("playBtn").textContent="↻ 重播"; });
+    player.addEventListener("error", ()=>{ const eq=$("eq"); if(eq) eq.style.display="none"; setAudioMsg("音频加载失败，请展开文字稿阅读后作答"); });
     $("playBtn").addEventListener("click", ()=>playListening(L));
     document.querySelectorAll(".rate-btn").forEach(b=>{
       b.addEventListener("click", ()=>{
         document.querySelectorAll(".rate-btn").forEach(x=>x.classList.remove("active"));
         b.classList.add("active"); audioRate = parseFloat(b.dataset.rate);
+        $("audioPlayer").playbackRate = audioRate;
       });
     });
     $("scriptToggle").addEventListener("click", ()=>{
@@ -536,10 +542,32 @@ function choose(i){
   }, 280);
 }
 
-/* ---------- 听力播放（Web Speech API / TTS） ---------- */
+/* ---------- 听力播放（真实 MP3 优先，TTS 降级） ---------- */
+let usingTTS = false;
 function playListening(L){
+  const player = $("audioPlayer");
+  // 首选：真实音频文件（所有现代浏览器均支持 MP3）
+  if(player && player.readyState >= 2 && !usingTTS){
+    try{
+      usingTTS = false;
+      speechSynthesis.cancel && speechSynthesis.cancel();
+      player.currentTime = 0;
+      player.playbackRate = audioRate;
+      const p = player.play();
+      const eq=$("eq"); if(eq) eq.style.display="inline-flex";
+      setAudioMsg("正在播放…"); $("playBtn").textContent="↻ 重播";
+      if(p && typeof p.catch==="function"){
+        p.catch(()=>fallbackTTS(L));   // 自动播放被拦截或解码失败 → 降级
+      }
+      return;
+    }catch(e){ fallbackTTS(L); return; }
+  }
+  fallbackTTS(L);
+}
+function fallbackTTS(L){
+  usingTTS = true;
   if(!('speechSynthesis' in window)){
-    $("audioMsg").textContent = "当前浏览器不支持语音播放，请展开下方文字稿阅读后作答。";
+    setAudioMsg("当前浏览器无法播放音频，请展开下方文字稿阅读后作答。");
     return;
   }
   speechSynthesis.cancel();
@@ -551,7 +579,12 @@ function playListening(L){
   speechSynthesis.speak(u);
 }
 function setAudioMsg(t){ const m=$("audioMsg"); if(m) m.textContent=t; }
-function stopListening(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
+function stopListening(){
+  const player = $("audioPlayer");
+  if(player){ player.pause(); player.currentTime = 0; }
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  const eq=$("eq"); if(eq) eq.style.display="none";
+}
 function stopAllAudio(){ stopListening(); stopRec(); }
 
 /* ---------- 口语：录音 + 语音识别 + 评分 ---------- */
