@@ -115,7 +115,53 @@
   .explain{font-size:13px;color:var(--muted);background:var(--surface-2);border-radius:9px;padding:9px 12px;margin-top:8px;line-height:1.6}
   .footer-note{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;line-height:1.7}
   .hidden{display:none!important}
-  @media(max-width:560px){.hero h1{font-size:24px}.qtext{font-size:16px}.result,.qcard{padding:20px}}
+  /* listening */
+  .audio-box{background:linear-gradient(135deg,var(--primary),var(--primary-d));border-radius:14px;padding:18px 20px;margin-bottom:20px;color:#fff}
+  .audio-box .ab-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .audio-box .ab-title{font-size:12px;font-weight:700;letter-spacing:.4px;opacity:.9}
+  .audio-box .ab-ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .play-btn{border:0;cursor:pointer;background:#fff;color:var(--primary-d);font-weight:700;border-radius:20px;padding:9px 18px;font-size:14px;transition:.15s}
+  .play-btn:hover{transform:scale(1.04)}
+  .rate-btn{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:600;border-radius:20px;padding:7px 12px;font-size:12px;cursor:pointer}
+  .rate-btn.active{background:rgba(255,255,255,.22)}
+  .audio-status{font-size:12px;opacity:.9;margin-top:10px;display:flex;align-items:center;gap:7px}
+  .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+  .eq i{width:3px;background:#fff;border-radius:2px;animation:eq .9s ease-in-out infinite}
+  .eq i:nth-child(1){height:40%;animation-delay:0}.eq i:nth-child(2){height:80%;animation-delay:.15s}.eq i:nth-child(3){height:55%;animation-delay:.3s}
+  @keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+  .script-toggle{background:none;border:0;color:var(--text);font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;margin-top:12px}
+  .script-box{margin-top:10px;background:var(--surface-2);border-radius:10px;padding:14px 16px;font-family:Georgia,serif;font-size:14px;line-height:1.7;color:var(--text)}
+  .script-box[hidden]{display:none}
+  /* speaking */
+  .spk-card{padding:26px}
+  .spk-prompt{font-size:19px;font-weight:600;line-height:1.55;margin:6px 0 16px}
+  .spk-tips{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13px;line-height:1.7}
+  .spk-tips b{color:var(--primary)}
+  .rec-area{text-align:center;padding:22px 0}
+  .rec-btn{width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--primary),var(--primary-d));color:#fff;font-size:13px;font-weight:700;box-shadow:var(--shadow);transition:.18s}
+  .rec-btn:hover{transform:scale(1.05)}
+  .rec-btn.recording{background:linear-gradient(135deg,#e0455c,#c22f47);animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(216,68,91,.45)}50%{box-shadow:0 0 0 16px rgba(216,68,91,0)}}
+  .rec-timer{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:14px}
+  .rec-hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .transcript{margin-top:18px;background:var(--surface-2);border-radius:12px;padding:14px 16px;text-align:left;font-size:14px;line-height:1.65;min-height:56px}
+  .transcript .ph{color:var(--muted);font-style:italic}
+  .spk-metrics{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+  .metric{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:13px}
+  .metric b{color:var(--primary);font-size:16px;display:block}
+  .audio-playback{width:100%;margin-top:14px}
+  .spk-manual{width:100%;margin-top:14px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:14px;display:none}
+  .spk-warn{font-size:12px;color:var(--bad);background:var(--bad-bg);border-radius:10px;padding:10px 14px;margin-top:12px;display:none}
+  .spk-grade{background:linear-gradient(135deg,var(--primary),var(--primary-d));color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:22px;text-align:left}
+  .spk-grade .row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .spk-grade .big{font-size:38px;font-weight:800}
+  .spk-grade .cap{font-size:12px;opacity:.85}
+  .spk-report{text-align:left}
+  .spk-rep-item{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--surface)}
+  .spk-rep-item .q{font-weight:600;font-size:14px;margin-bottom:8px;line-height:1.5}
+  .spk-rep-item .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:8px}
+  .spk-rep-item .txt{font-size:13px;background:var(--surface-2);border-radius:8px;padding:9px 12px;line-height:1.6}
+  @media(max-width:560px){.hero h1{font-size:24px}.qtext{font-size:16px}.result,.qcard,.spk-card{padding:20px}}
 </style>
 </head>
 <body>
@@ -133,22 +179,22 @@
         <span class="lv c1">C1 Advanced</span><span class="lv c2">C2 Mastery</span>
       </div>
       <h1>测一测你的英语<span>真实水平</span></h1>
-      <p>基于欧洲语言共同参考框架（CEFR）设计的进阶水平测试，通过词汇、语法、阅读理解与语用能力，科学研判你是否达到 C1（高级）或 C2（精通级）。</p>
+      <p>基于欧洲语言共同参考框架（CEFR）设计的进阶水平测试，涵盖词汇、语法、阅读、听力与口语，科学研判你是否达到 C1（高级）或 C2（精通级）。</p>
       <div class="facts">
-        <div class="fact"><b>24</b>道题目</div>
-        <div class="fact"><b>3</b>个部分</div>
-        <div class="fact"><b>~15</b>分钟</div>
-        <div class="fact"><b>逐题</b>中文解析</div>
+        <div class="fact"><b>30</b>道笔试题</div>
+        <div class="fact"><b>5</b>个部分</div>
+        <div class="fact"><b>~25</b>分钟</div>
+        <div class="fact"><b>听力+口语</b>实测</div>
       </div>
       <button class="btn" id="startBtn">开始测试 →</button>
-      <div class="note">测试为学习性自评工具，结果仅供参考，不等同于官方认证考试成绩。</div>
+      <div class="note">测试为学习性自评工具，结果仅供参考，不等同于官方认证考试成绩。<br>听力与口语需浏览器支持语音功能并授权麦克风，建议使用 Chrome / Edge。</div>
     </div>
   </section>
 
   <!-- QUIZ -->
   <section id="quiz" class="hidden">
     <div class="bar">
-      <div class="bar-top"><span id="partName">Part 1</span><span>第 <b id="qNow">1</b> / 24 题</span></div>
+      <div class="bar-top"><span id="partName">Part 1</span><span>第 <b id="qNow">1</b> / <b id="qTotal">30</b> 题</span></div>
       <div class="track"><div class="fill" id="fill"></div></div>
     </div>
     <div class="card qcard">
@@ -164,6 +210,37 @@
     </div>
   </section>
 
+  <!-- SPEAKING -->
+  <section id="speak" class="hidden">
+    <div class="bar">
+      <div class="bar-top"><span>Part 5 · Speaking</span><span>口语任务 <b id="spkNow">1</b> / 3</span></div>
+      <div class="track"><div class="fill" id="spkFill"></div></div>
+    </div>
+    <div class="card spk-card">
+      <div class="part-tag">PART 5 · SPEAKING · 口语表达</div>
+      <div class="qnum" id="spkNum">Task 1</div>
+      <div class="spk-prompt" id="spkPrompt"></div>
+      <div class="spk-tips" id="spkTips"></div>
+      <div class="rec-area">
+        <button class="rec-btn" id="recBtn">开始<br>录音</button>
+        <div class="rec-timer" id="recTimer">00:00</div>
+        <div class="rec-hint" id="recHint">点击按钮开始，说完后再点一次结束</div>
+        <div class="transcript" id="transcript"><span class="ph">你的语音将在这里转成文字…</span></div>
+        <div class="spk-metrics" id="spkMetrics" style="display:none">
+          <div class="metric">词数<b id="mWords">0</b></div>
+          <div class="metric">时长<b id="mTime">0s</b></div>
+        </div>
+        <audio class="audio-playback" id="playback" controls style="display:none"></audio>
+        <textarea class="spk-manual" id="spkManual" rows="3" placeholder="浏览器不支持语音识别？可在这里手动输入你说的英文内容，同样能获得参考评分。"></textarea>
+        <div class="spk-warn" id="spkWarn"></div>
+      </div>
+      <div class="nav">
+        <button class="btn ghost sm" id="spkPrevBtn">← 上一题</button>
+        <button class="btn sm" id="spkNextBtn" style="visibility:hidden">下一题 →</button>
+      </div>
+    </div>
+  </section>
+
   <!-- RESULT -->
   <section id="result" class="hidden">
     <div class="card result">
@@ -174,11 +251,23 @@
         <div class="zh" id="descZh"></div>
         <div class="en" id="descEn"></div>
       </div>
+      <div class="spk-grade" id="spkGrade">
+        <div class="row">
+          <div>
+            <div class="cap">口语表达 · 独立参考等级</div>
+            <div style="font-weight:600;margin-top:4px" id="spkGradeTitle">完成口语任务后显示</div>
+          </div>
+          <div class="big" id="spkGradeBig">—</div>
+        </div>
+        <div class="cap" style="margin-top:10px" id="spkGradeNote">口语等级根据语音识别转写的词数、要点覆盖与用时估算，仅供参考，不计入上方综合等级。</div>
+      </div>
       <div class="breakdown">
         <div class="brow"><span class="lbl">词汇语法</span><div class="mini"><i id="barP1"></i></div><span class="pct" id="pctP1"></span></div>
         <div class="brow"><span class="lbl">阅读理解</span><div class="mini"><i id="barP2"></i></div><span class="pct" id="pctP2"></span></div>
         <div class="brow"><span class="lbl">语用运用</span><div class="mini"><i id="barP3"></i></div><span class="pct" id="pctP3"></span></div>
+        <div class="brow"><span class="lbl">听力理解</span><div class="mini"><i id="barP4"></i></div><span class="pct" id="pctP4"></span></div>
       </div>
+      <div class="spk-report" id="spkReportBox"></div>
       <div class="review">
         <div class="rev-head" id="revHead">📖 查看全部题目与解析 <span id="revCount">展开</span></div>
         <div class="rev-list" id="revList"></div>
@@ -200,6 +289,27 @@ const PASSAGE = `
 <p>Advocates of the digital turn argue that the very structure of online reading — its hyperlinks, its fragments, its constant invitations to move sideways — trains a valuable flexibility. We learn, on this view, to process information rapidly and to make connections across sources that a single linear text would never have placed side by side. The mind, they suggest, is not being weakened but rewired, becoming better equipped for an age in which information arrives in a relentless stream.</p>
 <p>Sceptics counter that what is lost in this transaction is precisely the capacity for what might be called cognitive patience. Understanding a complex argument, they note, often requires resisting the impulse to jump to the next stimulus. It demands that we hold several ideas in mind simultaneously, tolerate ambiguity, and allow meaning to emerge slowly. These are not merely aesthetic preferences; they are conditions for the kind of sustained reasoning on which democratic deliberation and scientific inquiry both depend.</p>
 <p>Perhaps the most troubling aspect of the debate is that it is difficult to conduct. Measuring "deep reading" is no straightforward matter, and studies in the field have produced results that are as contradictory as they are widely reported. What seems clear is that the question is unlikely to resolve itself. If the capacity for sustained attention is indeed a skill rather than a fixed trait, then its future depends less on technology than on the choices — individual and institutional — that we make about how to cultivate it.</p>`;
+
+/* 听力材料：每段材料对应若干道题（通过 audio 字段关联） */
+const LISTENINGS = {
+  A: {title:"Audio 1 · 一段独白（约 40 秒）", lang:"en-GB", rate:0.92,
+      text:"Good morning, and welcome to City Sounds. In today's edition, we look at a scheme that is changing how people get around town. Starting next month, the city council will introduce two thousand public bicycles at fifty locations across the centre. The first half hour of every ride will be free, after which there is a small charge. Users can pick up and return a bike at any of the designated stations using a smartphone app. Organisers say the plan will ease traffic congestion and cut air pollution. But not everyone is convinced. Some residents have complained that the stations take up valuable pavement space, while others worry about the cost to taxpayers."},
+  B: {title:"Audio 2 · 一段对话（约 35 秒）", lang:"en-US", rate:0.92,
+      text:"Good morning, this is Brightwood Conference Centre. How can I help you? Hello, I'd like to book a room for a seminar next Friday. Certainly. Could I have the date and roughly how many attendees? The twelfth of next month, and about thirty people. Let me check. We have the Oak Room available from nine until one. Would that suit? That sounds ideal. Is there a projector we could use? Yes, there is one built in, and we can provide translation equipment if you need it. Great. Could you email me the details? Of course. I'll send a confirmation this afternoon."}
+};
+
+/* 口语任务：key 为评分要点（关键词/短语，命中即算覆盖该要点） */
+const SPEAKING = [
+  {prompt:"Describe a memorable journey you have taken. Where did you go, who were you with, and why was it memorable?",
+   tips:"试着说 40–60 秒。评委关注：<b>过去时态</b>、地点与人物、以及你给出的<b>理由与细节</b>。",
+   keys:["went","travel","trip","journey","visited","with","because","memorable","remember","was","had"]},
+  {prompt:"Do you think social media does more harm than good? Give your opinion and support it with reasons and examples.",
+   tips:"试着说 45–70 秒。结构建议：<b>表明观点 → 理由 → 例子 → 让步/结论</b>。",
+   keys:["think","believe","opinion","because","for example","however","although","also","therefore","in my view","people","social media"]},
+  {prompt:"Some people believe machines will replace most human jobs in the future. To what extent do you agree or disagree? Discuss the consequences.",
+   tips:"试着说 60–90 秒（C1/C2 难度）。注意使用<b>复杂句、连接词与抽象论证</b>。",
+   keys:["agree","disagree","machines","jobs","future","because","consequences","however","although","therefore","moreover","likely","automation","work"]}
+];
 
 const QUESTIONS = [
   // ---------- PART 1: Vocabulary & Grammar ----------
@@ -296,11 +406,31 @@ const QUESTIONS = [
    ex:"“Such + be + 主语 + that...”为倒装强调结构。主语 the urgency 是单数，且从句用过去时 required，故用 was。正常语序：The urgency of the situation was such that..."},
   {part:3, level:"C1", q:"The report was criticised for its lack of ___; key data had been omitted without explanation.",
    opts:["transparency","translucency","transformation","transmission"], a:0,
-   ex:"transparency 意为“透明度”，与“关键数据被省略且未作说明”对应。translucency 半透明；transformation 转变；transmission 传递。"}
+   ex:"transparency 意为“透明度”，与“关键数据被省略且未作说明”对应。translucency 半透明；transformation 转变；transmission 传递。"},
+
+  // ---------- PART 4: Listening Comprehension ----------
+  {part:4, level:"B2", audio:"A", q:"When will the new bike scheme start?",
+   opts:["Immediately","Next month","Next year","In two weeks"], a:1,
+   ex:"独白中说 'Starting next month, the city council will introduce two thousand public bicycles'，故为下个月开始。"},
+  {part:4, level:"C1", audio:"A", q:"How can users pick up and return a bike?",
+   opts:["By calling the council","With a smartphone app","At a ticket office","Through a website registration"], a:1,
+   ex:"原文 'Users can pick up and return a bike at any of the designated stations using a smartphone app'——用手机应用即可。"},
+  {part:4, level:"C2", audio:"A", q:"What concerns did some residents raise?",
+   opts:["The bikes are too expensive to ride.","There are not enough stations in the centre.","The stations take up pavement space and cost taxpayers money.","The app is difficult to use."], a:2,
+   ex:"独白末尾提到两点担忧：'stations take up valuable pavement space' 以及 'worry about the cost to taxpayers'，对应 C 项。这是需要综合两处信息的 C2 题。"},
+  {part:4, level:"B2", audio:"B", q:"What does the caller want to do?",
+   opts:["Cancel a booking","Book a room for a seminar","Complain about the service","Ask for directions"], a:1,
+   ex:"对话开头 'I'd like to book a room for a seminar next Friday'——想预订研讨室。"},
+  {part:4, level:"C1", audio:"B", q:"When is the Oak Room available?",
+   opts:["Nine until one","Eight until twelve","One until five","All day Friday"], a:0,
+   ex:"接待员说 'We have the Oak Room available from nine until one'，即 9 点到 13 点。"},
+  {part:4, level:"C2", audio:"B", q:"What will the centre send this afternoon?",
+   opts:["A projector","Translation equipment","A confirmation email","A list of attendees"], a:2,
+   ex:"结尾 'I'll send a confirmation this afternoon'，结合前文 'Could you email me the details'，可知会发确认邮件。需结合上下文推断，属 C2 题。"}
 ];
 
-const PART_LABEL = {1:"PART 1 · VOCABULARY & GRAMMAR", 2:"PART 2 · READING COMPREHENSION", 3:"PART 3 · USE OF ENGLISH"};
-const PART_SHORT = {1:"词汇语法", 2:"阅读理解", 3:"语用运用"};
+const PART_LABEL = {1:"PART 1 · VOCABULARY & GRAMMAR", 2:"PART 2 · READING COMPREHENSION", 3:"PART 3 · USE OF ENGLISH", 4:"PART 4 · LISTENING"};
+const PART_SHORT = {1:"词汇语法", 2:"阅读理解", 3:"语用运用", 4:"听力理解"};
 const GRADE_INFO = {
   C2:{title:"C2 · 精通级 / Mastery", zh:"能够轻松理解几乎所有读到和听到的内容；能综合不同来源的信息，连贯地重组论证与叙述；表达极为流利、精准，即使处理最复杂的情境也能区分细微的语义差别。", en:"Can understand with ease virtually everything heard or read; can summarise information from different sources and reconstruct arguments coherently; can express oneself spontaneously, very fluently and precisely."},
   C1:{title:"C1 · 高级 / Advanced", zh:"能理解广泛而有难度、篇幅较长的文本，并识别其隐含意义；能流利自然地表达，几乎无需刻意搜寻词语；能在社交、学术和专业场合灵活有效地运用语言，就复杂主题作出清晰、详尽的论述。", en:"Can understand a wide range of demanding, longer texts and recognise implicit meaning; can express ideas fluently and spontaneously; can use language flexibly for social, academic and professional purposes."},
@@ -314,11 +444,30 @@ let cur = 0;
 let locked = false;
 const $ = id => document.getElementById(id);
 
-function show(sec){ ["intro","quiz","result"].forEach(s=>$(s).classList.toggle("hidden", s!==sec)); }
+// 听力状态
+let audioRate = 0.92;
+// 口语状态
+let spkIdx = 0;
+let spkResults = [];          // {idx, text, words, seconds, covered, total, grade}
+let rec = null;               // SpeechRecognition 实例
+let mr = null;                // MediaRecorder 实例
+let recStream = null;         // 麦克风媒体流
+let audioChunks = [];         // 录音数据块
+let recSecondActive = false;  // 是否正在录音
+let recStart = 0, recTimer = null, recSeconds = 0;
+let liveText = "", finalText = "";
+let audioBlobUrl = null;
+let SR_OK = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+let REC_OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+
+function show(sec){ ["intro","quiz","speak","result"].forEach(s=>$(s).classList.toggle("hidden", s!==sec)); }
 
 function startTest(){
   answers = new Array(QUESTIONS.length).fill(null);
-  cur = 0; show("quiz"); render(); window.scrollTo(0,0);
+  spkResults = new Array(SPEAKING.length).fill(null);
+  cur = 0; spkIdx = 0;
+  stopAllAudio();
+  show("quiz"); render(); window.scrollTo(0,0);
 }
 
 function render(){
@@ -328,9 +477,41 @@ function render(){
   $("partName").textContent = "Part " + q.part;
   $("qNum").textContent = "Question " + (cur+1);
   $("qNow").textContent = cur+1;
+  $("qTotal").textContent = QUESTIONS.length;
   $("fill").style.width = (cur/QUESTIONS.length*100) + "%";
-  $("passageBox").innerHTML = (q.part===2)
-      ? '<details class="passage" open><summary>📖 点击收起 / 展开阅读原文</summary>'+PASSAGE+'</details>' : '';
+  // 阅读原文 / 听力播放器
+  if(q.part===2){
+    $("passageBox").innerHTML = '<details class="passage"><summary>📖 点击展开阅读原文（辅助核对）</summary>'+PASSAGE+'</details>';
+  } else if(q.part===4){
+    const L = LISTENINGS[q.audio];
+    $("passageBox").innerHTML =
+      '<div class="audio-box">'+
+        '<div class="ab-top"><span class="ab-title">🎧 '+L.title+'</span></div>'+
+        '<div class="ab-ctrl">'+
+          '<button class="play-btn" id="playBtn">▶ 播放</button>'+
+          '<button class="rate-btn" data-rate="0.8">0.8×</button>'+
+          '<button class="rate-btn active" data-rate="1">1×</button>'+
+          '<button class="rate-btn" data-rate="1.2">1.2×</button>'+
+        '</div>'+
+        '<div class="audio-status"><span class="eq" id="eq" style="display:none"><i></i><i></i><i></i></span><span id="audioMsg">点击播放，可反复收听</span></div>'+
+        '<button class="script-toggle" id="scriptToggle">显示文字稿</button>'+
+        '<div class="script-box" id="scriptBox" hidden>'+L.text+'</div>'+
+      '</div>';
+    $("playBtn").addEventListener("click", ()=>playListening(L));
+    document.querySelectorAll(".rate-btn").forEach(b=>{
+      b.addEventListener("click", ()=>{
+        document.querySelectorAll(".rate-btn").forEach(x=>x.classList.remove("active"));
+        b.classList.add("active"); audioRate = parseFloat(b.dataset.rate);
+      });
+    });
+    $("scriptToggle").addEventListener("click", ()=>{
+      const box=$("scriptBox"); const showIt=box.hasAttribute("hidden");
+      if(showIt) box.removeAttribute("hidden"); else box.setAttribute("hidden","");
+      $("scriptToggle").textContent = showIt ? "隐藏文字稿" : "显示文字稿";
+    });
+  } else {
+    $("passageBox").innerHTML = '';
+  }
   $("qText").textContent = q.q;
   const opts = $("opts");
   opts.innerHTML = q.opts.map((o,i)=>
@@ -348,14 +529,176 @@ function choose(i){
   answers[cur] = i;
   $("opts").querySelectorAll(".opt").forEach((el,idx)=>el.classList.toggle("sel", idx===i));
   $("fill").style.width = ((cur+1)/QUESTIONS.length*100) + "%";
+  stopListening();
   setTimeout(()=>{
     if(cur < QUESTIONS.length-1){ cur++; render(); }
-    else{ finish(); }
+    else{ startSpeaking(); }
   }, 280);
 }
 
+/* ---------- 听力播放（Web Speech API / TTS） ---------- */
+function playListening(L){
+  if(!('speechSynthesis' in window)){
+    $("audioMsg").textContent = "当前浏览器不支持语音播放，请展开下方文字稿阅读后作答。";
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(L.text);
+  u.lang = L.lang; u.rate = audioRate; u.pitch = 1;
+  u.onstart = ()=>{ const eq=$("eq"); if(eq) eq.style.display="inline-flex"; setAudioMsg("正在播放…"); $("playBtn").textContent="↻ 重播"; };
+  u.onend = ()=>{ const eq=$("eq"); if(eq) eq.style.display="none"; setAudioMsg("播放结束，可点击重播"); };
+  u.onerror = ()=>{ const eq=$("eq"); if(eq) eq.style.display="none"; setAudioMsg("播放出错，请展开文字稿阅读"); };
+  speechSynthesis.speak(u);
+}
+function setAudioMsg(t){ const m=$("audioMsg"); if(m) m.textContent=t; }
+function stopListening(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
+function stopAllAudio(){ stopListening(); stopRec(); }
+
+/* ---------- 口语：录音 + 语音识别 + 评分 ---------- */
+function startSpeaking(){
+  show("speak"); renderSpeak(); window.scrollTo(0,0);
+}
+
+function renderSpeak(){
+  const t = SPEAKING[spkIdx];
+  locked = false;
+  $("spkNum").textContent = "Task " + (spkIdx+1);
+  $("spkNow").textContent = spkIdx+1;
+  $("spkFill").style.width = (spkIdx/SPEAKING.length*100) + "%";
+  $("spkPrompt").textContent = t.prompt;
+  $("spkTips").innerHTML = t.tips;
+  $("transcript").innerHTML = '<span class="ph">你的语音将在这里转成文字…</span>';
+  $("recTimer").textContent = "00:00";
+  $("spkMetrics").style.display = "none";
+  $("playback").style.display = "none";
+  $("spkManual").style.display = "none";
+  $("spkWarn").style.display = "none";
+  const btn=$("recBtn"); btn.classList.remove("recording"); btn.innerHTML="开始<br>录音";
+  $("spkNextBtn").style.visibility = "hidden";
+  $("spkPrevBtn").style.visibility = spkIdx===0 ? "hidden" : "visible";
+  // 环境提示
+  if(!SR_OK){
+    $("spkWarn").style.display="block";
+    $("spkWarn").textContent="当前浏览器不支持语音识别，已切换为手动输入模式：请在下方文本框输入你的英文回答。";
+    $("spkManual").style.display="block";
+    $("recBtn").style.display="none";
+    $("spkNextBtn").style.visibility="visible";
+  } else {
+    $("recBtn").style.display="inline-block";
+  }
+  audioBlobUrl = null; liveText = ""; finalText = "";
+}
+
+function fmtTime(s){ const m=Math.floor(s/60), ss=s%60; return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0"); }
+
+function toggleRecord(){
+  if(recSecondActive){ stopRec(); }
+  else { beginRec(); }
+}
+
+function beginRec(){
+  liveText=""; finalText=""; recSeconds=0; audioChunks=[]; audioBlobUrl=null;
+  $("transcript").innerHTML='<span class="ph">正在聆听，请开始说话…</span>';
+  $("recHint").textContent="正在录音，说完后再点一次结束";
+  const btn=$("recBtn"); btn.classList.add("recording"); btn.innerHTML="结束<br>录音";
+  recSecondActive = true;
+  $("recTimer").textContent="00:00";
+  recStart = Date.now();
+  recTimer = setInterval(()=>{ recSeconds=Math.floor((Date.now()-recStart)/1000); $("recTimer").textContent=fmtTime(recSeconds); }, 250);
+  // 语音识别
+  try{
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    rec = new SR();
+    rec.lang="en-US"; rec.continuous=true; rec.interimResults=true; rec.maxAlternatives=1;
+    rec.onresult = (e)=>{
+      let interim="";
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const seg=e.results[i][0].transcript;
+        if(e.results[i].isFinal) finalText += seg+" "; else interim += seg;
+      }
+      liveText = finalText + interim;
+      $("transcript").textContent = liveText || "（未识别到语音，请再试一次）";
+    };
+    rec.onerror = (e)=>{
+      if(e.error!=="no-speech") {
+        $("spkWarn").style.display="block";
+        $("spkWarn").textContent="语音识别提示："+e.error+"。可手动输入文本。";
+        $("spkManual").style.display="block";
+      }
+    };
+    rec.onend = ()=>{ /* 由 stopRec 统一处理 */ };
+    rec.start();
+  }catch(err){
+    $("spkWarn").style.display="block";
+    $("spkWarn").textContent="无法启动语音识别："+err.message+"。可手动输入文本。";
+    $("spkManual").style.display="block";
+  }
+  // 录音（用于回放）
+  if(REC_OK){
+    navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{
+      recStream=s;
+      mr=new MediaRecorder(s);
+      mr.ondataavailable=(ev)=>{ if(ev.data.size) audioChunks.push(ev.data); };
+      mr.start();
+    }).catch(()=>{ /* 无录音权限不影响识别评分 */ });
+  }
+}
+function stopRec(){
+  if(!recSecondActive) return;
+  recSecondActive=false;
+  clearInterval(recTimer);
+  recSeconds=Math.max(1,Math.round((Date.now()-recStart)/1000));
+  const btn=$("recBtn"); btn.classList.remove("recording"); btn.innerHTML="重新<br>录音";
+  $("recHint").textContent="录音已结束";
+  try{ if(rec){ rec.onend=null; rec.stop(); } }catch(e){}
+  try{ if(mr && mr.state!=="inactive") mr.stop(); }catch(e){}
+  if(recStream){ recStream.getTracks().forEach(t=>t.stop()); recStream=null; }
+  setTimeout(()=>{
+    if(audioChunks.length){
+      audioBlobUrl=URL.createObjectURL(new Blob(audioChunks,{type:mr.mimeType||"audio/webm"}));
+      $("playback").src=audioBlobUrl; $("playback").style.display="block";
+    }
+  },200);
+  commitSpeak();
+}
+
+function commitSpeak(){
+  let text = finalText.trim();
+  const manual=$("spkManual").value.trim();
+  if(manual) text = manual;
+  if(!text){ text = $("transcript").textContent.trim(); }
+  if(text.indexOf("正在")>=0 || text.indexOf("未识别")>=0) text="";
+  const words = text ? (text.match(/[A-Za-z']+/g)||[]).length : 0;
+  const g = scoreSpeaking(words, recSeconds, SPEAKING[spkIdx].keys, text);
+  spkResults[spkIdx] = {text, words, seconds:recSeconds, covered:g.covered, total:g.total, grade:g.grade, hasAudio:!!audioBlobUrl};
+  $("mWords").textContent = words;
+  $("mTime").textContent = recSeconds+"s";
+  $("spkMetrics").style.display="flex";
+  $("spkNextBtn").style.visibility="visible";
+  if($("spkManual").style.display==="block") $("spkManual").style.display="none";
+}
+
+function scoreSpeaking(words, seconds, keys, text){
+  const low=(text||"").toLowerCase();
+  let covered=0;
+  keys.forEach(k=>{ if(low.indexOf(k.toLowerCase())>=0) covered++; });
+  const ratio = keys.length? covered/keys.length : 0;
+  let grade;
+  // 综合词数、内容要点、时长（保守估计）
+  if(words>=90 && ratio>=0.55 && seconds>=35) grade="C2";
+  else if(words>=60 && ratio>=0.4 && seconds>=25) grade="C1";
+  else if(words>=30 && ratio>=0.25 && seconds>=12) grade="B2";
+  else grade="B1";
+  return {covered,total:keys.length,grade};
+}
+
+function nextSpeak(){
+  if(spkIdx < SPEAKING.length-1){ spkIdx++; renderSpeak(); }
+  else { finish(); }
+}
+
 function evaluate(){
-  let pCorrect={1:0,2:0,3:0}, pTotal={1:0,2:0,3:0};
+  let pCorrect={1:0,2:0,3:0,4:0}, pTotal={1:0,2:0,3:0,4:0};
   let lvCorrect={B2:0,C1:0,C2:0}, lvTotal={B2:0,C1:0,C2:0};
   let score=0, max=0;
   const W={B2:1,C1:2,C2:3};
@@ -382,16 +725,48 @@ function finish(){
   $("scoreLine").textContent = `加权得分 ${r.score} / 100 · 答对 ${QUESTIONS.filter((q,i)=>answers[i]===q.a).length} / ${QUESTIONS.length} 题`;
   $("descZh").textContent = GRADE_INFO[r.g].zh;
   $("descEn").textContent = GRADE_INFO[r.g].en;
-  [1,2,3].forEach(p=>{
-    const pct = Math.round(r.pCorrect[p]/r.pTotal[p]*100);
+  [1,2,3,4].forEach(p=>{
+    const pct = r.pTotal[p] ? Math.round(r.pCorrect[p]/r.pTotal[p]*100) : 0;
     $("barP"+p).style.width = pct+"%";
     $("barP"+p).style.background = "var(--primary)";
     $("pctP"+p).textContent = r.pCorrect[p]+"/"+r.pTotal[p];
   });
+  buildSpeakingReport();
   buildReview();
   $("revList").classList.remove("open");
   $("revCount").textContent = "展开";
   show("result"); window.scrollTo(0,0);
+}
+
+function buildSpeakingReport(){
+  const done = spkResultsList();
+  // 综合口语等级：取三题等级的众数/最低
+  const order={B1:1,B2:2,C1:3,C2:4};
+  let overall="B1";
+  if(done.length){
+    const vals=done.map(d=>d.grade);
+    const avg=vals.reduce((a,g)=>a+order[g],0)/vals.length;
+    overall = avg>=3.6?"C2":avg>=2.7?"C1":avg>=1.7?"B2":"B1";
+  }
+  $("spkGradeBig").textContent = overall;
+  $("spkGradeTitle").textContent = done.length===SPEAKING.length
+    ? (GRADE_INFO[overall].title+" · 口语参考")
+    : `已完成 ${done.length} / ${SPEAKING.length} 个口语任务`;
+  // 逐任务报告
+  if(!done.length){ $("spkReportBox").innerHTML=""; return; }
+  const rows = done.map((d,i)=>{
+    const task=SPEAKING[d.idx];
+    const txt=d.text ? (d.text.length>220? d.text.slice(0,220)+"…" : d.text) : "（未录入内容）";
+    return `<div class="spk-rep-item">
+      <div class="q">口语任务 ${d.idx+1}：${task.prompt}</div>
+      <div class="meta"><span>参考等级 <b style="color:var(--primary)">${d.grade}</b></span><span>词数 ${d.words}</span><span>用时 ${d.seconds}s</span><span>要点覆盖 ${d.covered}/${d.total}</span></div>
+      <div class="txt">${txt}</div>
+    </div>`;
+  }).join("");
+  $("spkReportBox").innerHTML = '<div class="rev-head" style="cursor:default;border-top:1px solid var(--border)">🎤 口语任务详情 <span>独立参考，不计入综合等级</span></div>'+rows;
+}
+function spkResultsList(){
+  return spkResults.map((r,i)=>r?Object.assign({idx:i},r):null).filter(Boolean);
 }
 
 function buildReview(){
@@ -415,7 +790,10 @@ function buildReview(){
 
 $("startBtn").addEventListener("click", startTest);
 $("againBtn").addEventListener("click", startTest);
-$("prevBtn").addEventListener("click", ()=>{ if(cur>0){ cur--; render(); } });
+$("prevBtn").addEventListener("click", ()=>{ stopListening(); if(cur>0){ cur--; render(); } });
+$("recBtn").addEventListener("click", toggleRecord);
+$("spkNextBtn").addEventListener("click", ()=>{ stopRec(); nextSpeak(); });
+$("spkPrevBtn").addEventListener("click", ()=>{ stopRec(); if(spkIdx>0){ spkIdx--; renderSpeak(); } });
 $("revHead").addEventListener("click", ()=>{
   const l=$("revList"), open=l.classList.toggle("open");
   $("revCount").textContent = open?"收起":"展开";
